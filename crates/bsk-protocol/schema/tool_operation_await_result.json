@@ -90,6 +90,7 @@
         "tool.debug",
         "tool.network",
         "tool.evaluate",
+        "tool.cookies",
         "tool.dialog_status",
         "tool.dialog_accept",
         "tool.dialog_dismiss",

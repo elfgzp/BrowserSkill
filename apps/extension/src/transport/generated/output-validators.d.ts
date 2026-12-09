@@ -3,6 +3,7 @@ import type { Validator } from "./validators";
 export const canonical_BlurResult: Validator;
 export const canonical_ClickResult: Validator;
 export const canonical_ConsoleResult: Validator;
+export const canonical_CookiesResult: Validator;
 export const canonical_CooperateResult: Validator;
 export const canonical_DebugResult: Validator;
 export const canonical_DialogHandleResult: Validator;

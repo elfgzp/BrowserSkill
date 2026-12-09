@@ -35,6 +35,7 @@ import type { VideoManager } from "@/video/manager";
 import { auditContext } from "./audit-context";
 import { prepareBackgroundExecution } from "./background-execution";
 import { handleConsole } from "./console";
+import { handleCookies } from "./cookies";
 import { handleDebug } from "./debug";
 import { handleDialog } from "./dialog-control";
 import { withSessionDialogCleanup } from "./dialogs";
@@ -1204,6 +1205,10 @@ export class ToolDispatcher {
     "tool.evaluate": async (params, { signal, cdp }) => {
       if (!cdp) return { code: "unsupported", message: "evaluate requires CDP" };
       return handleEvaluate(this.sessions, params, { cdp, tabsApi: chromeTabsApi, signal });
+    },
+    "tool.cookies": async (params, { signal, cdp }) => {
+      if (!cdp) return { code: "unsupported", message: "cookies requires CDP" };
+      return handleCookies(this.sessions, params, { cdp, tabsApi: chromeTabsApi, signal });
     },
     "tool.wait_for_navigation": async (params, { signal, cdp }) => {
       if (!cdp) return { code: "unsupported", message: "wait_for_navigation requires CDP" };

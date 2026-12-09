@@ -283,6 +283,7 @@ methods! {
     ToolDebug => ("tool.debug", DebugParams, DebugResult),
     ToolNetwork => ("tool.network", NetworkParams, NetworkResult),
     ToolEvaluate => ("tool.evaluate", EvaluateParams, EvaluateResult),
+    ToolCookies => ("tool.cookies", CookiesParams, CookiesResult),
     ToolDialogStatus => ("tool.dialog_status", DialogStatusParams, DialogStatusResult),
     ToolDialogAccept => ("tool.dialog_accept", DialogHandleParams, DialogHandleResult),
     ToolDialogDismiss => ("tool.dialog_dismiss", DialogHandleParams, DialogHandleResult),
@@ -807,6 +808,13 @@ impl Method {
                 wal: Always, dialog: Gated, queue: Serial, implicit_session: Always, auto_inject: Always, tab_transition: false,
                 background: Accessible, resume: Effect, opens_tabs: false, auto_borrow_write: true, cooperation: GuardedAction, dom_targeted: false, bootstrap: false,
                 debug_evidence: Action, audit_key: Some("evaluate"), recipe: Skip { reason: "script" }
+            ),
+            Self::ToolCookies => method_spec!(
+                owner: Extension, effect: BrowserMutation, action_metadata: None, remote_allowed: true,
+                deadline: Standard, response_grace: false, cancel_at_deadline: false, outcome: Ordinary,
+                wal: Never, dialog: Gated, queue: Serial, implicit_session: Always, auto_inject: Never, tab_transition: false,
+                background: Accessible, resume: Effect, opens_tabs: false, auto_borrow_write: false, cooperation: PassiveRead, dom_targeted: false, bootstrap: false,
+                debug_evidence: None, audit_key: Some("cookies"), recipe: Ignore
             ),
             Self::ToolDialogStatus => method_spec!(
                 owner: Extension, effect: PassiveRead, action_metadata: None, remote_allowed: true,

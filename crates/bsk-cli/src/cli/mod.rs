@@ -7,6 +7,7 @@ pub mod browser_wait;
 pub mod browsers;
 pub mod business_rpc;
 pub mod console;
+pub mod cookies;
 pub mod cooperate;
 pub mod daemon;
 pub mod debug;
@@ -58,6 +59,7 @@ pub mod window;
 use clap::{Args, Parser, Subcommand};
 
 use crate::cli::console::ConsoleArgs;
+use crate::cli::cookies::CookiesArgs;
 use crate::cli::daemon::DaemonCmd;
 use crate::cli::download::DownloadArgs;
 use crate::cli::emulate::EmulateArgs;
@@ -280,6 +282,9 @@ pub enum Command {
 
     /// Execute arbitrary JavaScript (strict observation required). For passive DOM data use read/extract.
     Evaluate(EvaluateArgs),
+
+    /// Export cookies (incl. httpOnly) for the Agent Window tab's site.
+    Cookies(CookiesArgs),
 
     /// Wait for a page-lifecycle event.
     #[command(name = "wait-for-navigation")]

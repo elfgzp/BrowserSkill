@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "CookieEntry": {
+      "description": "One cookie as reported by CDP `Network.getCookies`.",
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "expires": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "http_only": {
+          "default": false,
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "same_site": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "secure": {
+          "default": false,
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "domain",
+        "path",
+        "http_only",
+        "secure"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Outcome of a `cookies` call.",
+  "properties": {
+    "cookies": {
+      "items": {
+        "$ref": "#/definitions/CookieEntry"
+      },
+      "type": "array"
+    },
+    "tab_id": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "url": {
+      "description": "The URL the cookies were scoped to (the tab's own URL).",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tab_id",
+    "url",
+    "cookies"
+  ],
+  "title": "CookiesResult",
+  "type": "object"
+}

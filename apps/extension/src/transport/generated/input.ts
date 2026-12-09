@@ -604,6 +604,7 @@ export type Method =
   | "tool.debug"
   | "tool.network"
   | "tool.evaluate"
+  | "tool.cookies"
   | "tool.dialog_status"
   | "tool.dialog_accept"
   | "tool.dialog_dismiss"
@@ -1078,6 +1079,9 @@ export interface ProtocolTypes {
   ConsoleStackFrame: ConsoleStackFrame;
   ControlPolicy: ControlPolicy;
   ControllerInfo: ControllerInfo;
+  CookieEntry: CookieEntry;
+  CookiesParams: CookiesParams;
+  CookiesResult: CookiesResult;
   CooperateAction: CooperateAction;
   CooperateActivity: CooperateActivity;
   CooperateActivityAttribution: CooperateActivityAttribution;
@@ -1808,6 +1812,51 @@ export interface ControllerInfo {
   color?: string;
   name: string;
   project?: string;
+}
+/**
+ * One cookie as reported by CDP `Network.getCookies`.
+ *
+ * This interface was referenced by `ProtocolTypes`'s JSON-Schema
+ * via the `definition` "CookieEntry".
+ */
+export interface CookieEntry {
+  domain: string;
+  expires?: number;
+  http_only?: boolean;
+  name: string;
+  path: string;
+  same_site?: string;
+  secure?: boolean;
+  value: string;
+}
+/**
+ * This interface was referenced by `ProtocolTypes`'s JSON-Schema
+ * via the `definition` "CookiesParams".
+ */
+export interface CookiesParams {
+  session_id: string;
+  /**
+   * Target tab. Defaults to the Agent Window's currently active tab.
+   */
+  tab_id?: number;
+  /**
+   * Hard upper bound on the call. Defaults to 30s.
+   */
+  timeout_ms?: number;
+}
+/**
+ * Outcome of a `cookies` call.
+ *
+ * This interface was referenced by `ProtocolTypes`'s JSON-Schema
+ * via the `definition` "CookiesResult".
+ */
+export interface CookiesResult {
+  cookies: CookieEntry[];
+  tab_id: number;
+  /**
+   * The URL the cookies were scoped to (the tab's own URL).
+   */
+  url: string;
 }
 /**
  * This interface was referenced by `ProtocolTypes`'s JSON-Schema

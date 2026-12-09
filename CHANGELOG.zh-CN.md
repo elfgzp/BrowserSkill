@@ -5,6 +5,10 @@ CLI 和扩展可以分别发布，能否连接由协议兼容性决定。更新�
 
 ## [Unreleased]
 
+### 新增
+
+- CLI/扩展：新增 `bsk cookies` 命令（`tool.cookies`），通过 CDP `Network.getCookies` 导出会话 Agent Window 标签页当前站点的 Cookie（包括 `httpOnly`）。该调用复用 `tool.evaluate` 沙箱（`resolveTargetTab` + `enforceAgentWindow`，仅限 Agent Window 标签页），查询范围限定在该标签页自身的 URL，因此导出无法扩大为全浏览器范围的凭据泄露窗口。主要用途：将已登录会话交给无头测试运行器（如 Playwright `storageState`），对生产站点进行可重复的 UI 回归测试。
+
 ### 修复
 
 - 修复 `x86_64-unknown-linux-musl` CLI 官方发布包在不支持 AVX2/BMI2 的老款 x86-64 CPU（如 Intel Xeon E5-2609）上启动即 `SIGILL` 崩溃的问题：GitHub Actions 的 `ubuntu-latest` 升级至默认开启 `amd64v3` APT 变体的 `ubuntu-26.04` 后，GCC 15 默认以 `-march=x86-64-v3` 编译 C 依赖（`aws-lc-sys`、`ring`，含 `.init_array` 启动构造函数 `OPENSSL_cpuid_setup`）。现将 `.github/workflows/release-cli.yml` 中 Linux x86-64 构建固定为 `ubuntu-24.04`，在 `.cargo/config.toml` 与发版工作流中显式锁定 `-march=x86-64 -mtune=generic` 与 `-C target-cpu=x86-64`，并新增 `scripts/check-x86-64-baseline.py` 在构建前后分别校验 C 工具链与最终 ELF 二进制的基线指令集兼容性。

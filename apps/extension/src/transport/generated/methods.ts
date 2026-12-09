@@ -2222,6 +2222,37 @@ export const methods = [
   },
   {
     "action_metadata": "none",
+    "audit_key": "cookies",
+    "auto_borrow_write": false,
+    "auto_inject_context": "never",
+    "background": "accessible",
+    "bootstrap_allowed": false,
+    "cancel_at_deadline": false,
+    "cooperation": "passive_read",
+    "deadline": "standard",
+    "debug_evidence": "none",
+    "dialog_gate": "gated",
+    "dom_targeted": false,
+    "effect": "browser_mutation",
+    "implicit_session": "always",
+    "method": "tool.cookies",
+    "opens_tabs": false,
+    "outcome": "ordinary",
+    "owner": "extension",
+    "params": "CookiesParams",
+    "queue_mode": "serial",
+    "recipe_step": {
+      "kind": "ignore"
+    },
+    "remote_allowed": true,
+    "response_grace": false,
+    "result": "CookiesResult",
+    "resume_control": "effect",
+    "tab_transition": false,
+    "wal_tracking": "never"
+  },
+  {
+    "action_metadata": "none",
     "audit_key": "dialogStatus",
     "auto_borrow_write": false,
     "auto_inject_context": "never",
@@ -2851,6 +2882,7 @@ export interface ToolMap {
   "tool.debug": { params: Types.DebugParams; result: Types.DebugResult };
   "tool.network": { params: Types.NetworkParams; result: Types.NetworkResult };
   "tool.evaluate": { params: Types.EvaluateParams; result: Types.EvaluateResult };
+  "tool.cookies": { params: Types.CookiesParams; result: Types.CookiesResult };
   "tool.dialog_status": { params: Types.DialogStatusParams; result: Types.DialogStatusResult };
   "tool.dialog_accept": { params: Types.DialogHandleParams; result: Types.DialogHandleResult };
   "tool.dialog_dismiss": { params: Types.DialogHandleParams; result: Types.DialogHandleResult };

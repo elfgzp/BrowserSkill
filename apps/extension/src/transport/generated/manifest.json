@@ -1,6 +1,6 @@
 {
   "source": "bsk-protocol",
-  "fingerprint": "0e25c74db8cb8b39ee6371413acfa68f6cbb6e914315363d651716eacd19d8df",
+  "fingerprint": "b02de9e52512c014488f8badc52830606411df0caff1bb9a8e994cb5865d4677",
   "protocol_version": "2.0",
   "min_compatible_protocol": "2.0",
   "events": [
@@ -58,6 +58,7 @@
     "tool.debug",
     "tool.network",
     "tool.evaluate",
+    "tool.cookies",
     "tool.dialog_status",
     "tool.dialog_accept",
     "tool.dialog_dismiss",
@@ -95,6 +96,9 @@
     "ConsoleStackFrame",
     "ControlPolicy",
     "ControllerInfo",
+    "CookieEntry",
+    "CookiesParams",
+    "CookiesResult",
     "CooperateAction",
     "CooperateActivity",
     "CooperateActivityAttribution",
